@@ -1,10 +1,21 @@
 import { useState, type FormEvent } from 'react';
-import { ArrowRight, Check, Flag, Shield, Sparkles, Trophy, User, Users } from 'lucide-react';
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  Flag,
+  Shield,
+  Sparkles,
+  Trophy,
+  User,
+  Users,
+} from 'lucide-react';
 import { STARTING_CASH } from '../game/board';
 import { formatMoney } from '../game/format';
 import { DEFAULT_STARTER_IDS, FOOTBALLERS_BY_ID, TEAM_NAME_SUGGESTIONS } from '../game/players';
 import { CLUB_SEEDS, SEASON_OPTIONS, buildPlayerConfigs, type GameMode } from '../game/presets';
 import type { GameConfig } from '../game/types';
+import { RulesModal } from './game/RulesModal';
 import { ClubRowEditor } from './setup/ClubRowEditor';
 import { SetupHero } from './setup/SetupHero';
 
@@ -15,6 +26,7 @@ interface SetupScreenProps {
 export function SetupScreen({ onStart }: SetupScreenProps) {
   const [mode, setMode] = useState<GameMode>('solo');
   const [seasonWeeks, setSeasonWeeks] = useState<number>(12);
+  const [showGuide, setShowGuide] = useState(false);
   const [clubs, setClubs] = useState<string[]>(() => CLUB_SEEDS.map((seed) => seed.club));
   const [managers, setManagers] = useState<string[]>(() =>
     CLUB_SEEDS.map((seed) => seed.soloName),
@@ -98,9 +110,18 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
             Touchline <em>Tycoon</em>
           </span>
         </div>
-        <span className="pill pill--gold setup__nav-pill">
-          <Sparkles aria-hidden="true" /> The football club board game
-        </span>
+        <div className="setup__nav-actions">
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm setup__guide-btn"
+            onClick={() => setShowGuide(true)}
+          >
+            <BookOpen aria-hidden="true" /> How to play &amp; guide
+          </button>
+          <span className="pill pill--gold setup__nav-pill">
+            <Sparkles aria-hidden="true" /> The football club board game
+          </span>
+        </div>
       </header>
 
       <div className="setup__grid">
@@ -250,6 +271,7 @@ export function SetupScreen({ onStart }: SetupScreenProps) {
           </p>
         </form>
       </div>
+      {showGuide && <RulesModal context="setup" onClose={() => setShowGuide(false)} />}
     </main>
   );
 }

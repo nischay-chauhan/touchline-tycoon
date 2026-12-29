@@ -97,6 +97,21 @@
   color: var(--gold);
 }
 
+.setup__nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.setup__guide-btn {
+  height: 34px;
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 12px;
+  border-color: rgba(241, 194, 87, 0.3);
+  color: var(--gold-bright);
+}
+
 .setup__grid {
   position: relative;
   z-index: 2;
