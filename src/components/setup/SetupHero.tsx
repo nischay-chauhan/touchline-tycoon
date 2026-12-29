@@ -26,9 +26,11 @@ const HIGHLIGHTS = [
 const TICKER_ITEMS = [
   'Kylian Mbappé',
   'Lamine Yamal',
-  'Erling Haaland',
-  'Jude Bellingham',
-  'The Colosseum',
+  'Santiago Bernabéu',
+  'Anfield',
+  'San Siro',
+  'Spotify Camp Nou',
+  'Parc des Princes',
   'Transfer Market',
 ];
 

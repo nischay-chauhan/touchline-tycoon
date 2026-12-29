@@ -131,10 +131,10 @@ export const RULES_SECTIONS: readonly RulesSection[] = [
 export const EXAMPLE_PLAYS: readonly ExamplePlay[] = [
   {
     tag: 'Play 01 · Monopoly surge',
-    title: 'Turn a cheap Grassroots pair into a £7M trap',
-    setup: 'You own Riverside Park (£600k) and land on Ironworks Lane (£600k) with £2.6M cash.',
+    title: 'Turn a PL Classics pair into a £7M trap',
+    setup: 'You own Craven Cottage (£600k) and land on Selhurst Park (£600k) with £2.6M cash.',
     steps: [
-      'Sign Ironworks Lane for £600k — both Grassroots stadiums instantly double from £20k/£40k to £40k/£80k base rent.',
+      'Sign Selhurst Park for £600k — both PL Classics stadiums instantly double from £20k/£40k to £40k/£80k base rent.',
       'Open My Assets (B) on your next turn and upgrade both evenly to Fan Zone (£500k each).',
       'Keep upgrading evenly up to Iconic Arena (£500k per tier).',
     ],
