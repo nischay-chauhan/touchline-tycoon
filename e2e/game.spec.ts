@@ -25,7 +25,7 @@ test.describe('Touchline Tycoon', () => {
     await page.getByRole('button', { name: /How to play & guide/i }).click();
     await expect(page.getByRole('heading', { name: 'Rules of the game' })).toBeVisible();
     await page.getByRole('tab', { name: /Example plays/i }).click();
-    await expect(page.getByText(/Turn a cheap Grassroots pair into a £7M trap/i)).toBeVisible();
+    await expect(page.getByText(/Turn a PL Classics pair into a £7M trap/i)).toBeVisible();
     await page.getByRole('tab', { name: /Board & keys/i }).click();
     await expect(page.getByRole('heading', { name: /Keyboard shortcuts/i })).toBeVisible();
     await page.keyboard.press('Escape');
@@ -222,8 +222,8 @@ test.describe('Touchline Tycoon', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator('.modal-backdrop')).toHaveCount(0);
 
-    await page.getByRole('button', { name: /The Colosseum/i }).click();
-    await expect(page.locator('#space-modal-title')).toHaveText('The Colosseum');
+    await page.getByRole('button', { name: /Santiago Bernabéu/i }).click();
+    await expect(page.locator('#space-modal-title')).toHaveText('Santiago Bernabéu');
     await expect(page.getByRole('dialog')).toContainText('Free agent');
     await expect(page.getByRole('dialog')).toContainText('£20M');
     await page.getByRole('button', { name: /^Close$/ }).last().click();

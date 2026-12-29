@@ -270,7 +270,7 @@ describe('building, loans and selling', () => {
 });
 
 describe('auctions', () => {
-  function auctionOnIronworks(): GameState {
+  function auctionOnSelhurst(): GameState {
     let state = fresh();
     state = rollFromFree(state, [1, 2]);
     state = finishMove(state);
@@ -279,7 +279,7 @@ describe('auctions', () => {
   }
 
   it('starts with the current club and goes once around the table', () => {
-    let state = auctionOnIronworks();
+    let state = auctionOnSelhurst();
     expect(state.phase).toBe('auction');
     expect(state.auction?.turnId).toBe(0);
     expect(state.auction?.currentBid).toBe(0);
@@ -303,7 +303,7 @@ describe('auctions', () => {
   });
 
   it('leaves the property unowned when everyone passes', () => {
-    let state = auctionOnIronworks();
+    let state = auctionOnSelhurst();
     for (let i = 0; i < 4; i += 1) state = auctionPass(state);
     expect(state.auction).toBeNull();
     expect(state.properties[3]?.ownerId).toBeNull();
@@ -312,7 +312,7 @@ describe('auctions', () => {
   });
 
   it('never lets a club bid beyond its cash', () => {
-    let state = auctionOnIronworks();
+    let state = auctionOnSelhurst();
     state.players[0]!.cash = 150;
     expect(() => auctionBid(state, 200)).toThrow(/cannot afford/);
     state = auctionPass(state);
@@ -494,7 +494,7 @@ describe('payments, raising funds and bankruptcy', () => {
       debtorId: 1,
       creditorId: 0,
       amount: 20000,
-      reason: 'rent at The Colosseum',
+      reason: 'rent at Santiago Bernabéu',
     });
     expect(() => resolvePendingPayment(state)).toThrow(/Still short/);
   });
