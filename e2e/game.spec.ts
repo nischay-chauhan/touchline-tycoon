@@ -22,6 +22,15 @@ test.describe('Touchline Tycoon', () => {
     );
     await expect(page.getByRole('radio', { name: /Quick/i })).toHaveAttribute('aria-checked', 'true');
 
+    await page.getByRole('button', { name: /How to play & guide/i }).click();
+    await expect(page.getByRole('heading', { name: 'Rules of the game' })).toBeVisible();
+    await page.getByRole('tab', { name: /Example plays/i }).click();
+    await expect(page.getByText(/Turn a cheap Grassroots pair into a £7M trap/i)).toBeVisible();
+    await page.getByRole('tab', { name: /Board & keys/i }).click();
+    await expect(page.getByRole('heading', { name: /Keyboard shortcuts/i })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+
     await startMatch(page, { mode: 'solo' });
     await expect(page.locator('.space')).toHaveCount(40);
     await expect(page.getByRole('button', { name: ROLL_BUTTON }).first()).toBeVisible();
