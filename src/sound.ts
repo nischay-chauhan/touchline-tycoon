@@ -1,4 +1,15 @@
-export type SfxName = 'roll' | 'step' | 'card' | 'coin' | 'pay' | 'build' | 'bad' | 'win' | 'click';
+export type SfxName =
+  | 'roll'
+  | 'step'
+  | 'card'
+  | 'coin'
+  | 'pay'
+  | 'build'
+  | 'bad'
+  | 'win'
+  | 'click'
+  | 'pack-charge'
+  | 'pack-walkout';
 
 let context: AudioContext | null = null;
 
@@ -89,6 +100,17 @@ export function playSfx(name: SfxName): void {
       break;
     case 'click':
       blip(600, 0, 0.04, 'triangle', 0.025, 480);
+      break;
+    case 'pack-charge':
+      [280, 350, 440, 560].forEach((frequency, index) => {
+        blip(frequency, index * 0.09, 0.14, 'sawtooth', 0.028, frequency * 1.15);
+      });
+      break;
+    case 'pack-walkout':
+      [523, 659, 784, 988, 1319].forEach((frequency, index) => {
+        blip(frequency, index * 0.065, 0.24, 'triangle', 0.052);
+      });
+      blip(1568, 0.34, 0.48, 'sine', 0.055);
       break;
   }
 }

@@ -50,3 +50,4 @@ export {
   unmortgageProperty,
 } from './properties';
 export { describeTrade, executeTrade, getTradeBlockReason } from './trade';
+export { getOpenPackBlockReason, openClubPack } from './packs';

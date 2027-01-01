@@ -3,6 +3,8 @@ export * from './board';
 export * from './cards';
 export * from './players';
 export * from './format';
+export * from './packs';
 export * from './presets';
 export * from './engine';
 export * from './ai';
+export * from './coach';

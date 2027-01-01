@@ -55,6 +55,7 @@ export function startGame(config: GameConfig): GameState {
     jailTurns: 0,
     bankrupt: false,
     heldCards: [],
+    packTokens: 1,
   }));
 
   const properties: Record<number, PropertyState> = {};
@@ -215,9 +216,10 @@ export function stepMove(state: GameState): GameState {
     const bonus = fwdCount * FWD_GO_BONUS;
     const total = GO_SALARY + bonus;
     player.cash += total;
+    player.packTokens += 1;
     const verb = move.remaining === 0 ? 'landed on Kick-Off and collected' : 'passed Kick-Off and collected';
     const detail = bonus > 0 ? ` (includes ${formatMoney(bonus)} forward bonus)` : '';
-    addLog(draft, 'money-in', `${player.club} ${verb} ${formatMoney(total)} matchday revenue${detail}.`, player.id, total);
+    addLog(draft, 'money-in', `${player.club} ${verb} ${formatMoney(total)} matchday revenue${detail} + 1 Pack Token.`, player.id, total);
   }
 
   return draft;

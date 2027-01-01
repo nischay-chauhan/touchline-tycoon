@@ -12,6 +12,7 @@ import {
   jailPay,
   jailUseCard,
   mortgageProperty,
+  openClubPack,
   playerOf,
   releaseFootballer,
   resolvePendingPayment,
@@ -23,7 +24,7 @@ import {
   startGame,
   unmortgageProperty,
 } from './engine';
-import type { GameConfig, GameState, PlayerId, TradeOffer } from './types';
+import type { GameConfig, GameState, PackReward, PackTier, PlayerId, TradeOffer } from './types';
 
 export type GameSpeed = 'normal' | 'fast';
 
@@ -176,6 +177,18 @@ export class GameController {
   releaseStar(footballerId: string): boolean {
     if (this.busy || !this.isCurrentHuman()) return false;
     return this.runSafe(() => releaseFootballer(this.state, footballerId), false);
+  }
+
+  openPack(tier: PackTier, useToken = false): PackReward | null {
+    if (this.busy || !this.isCurrentHuman()) return null;
+    try {
+      const { state, reward } = openClubPack(this.state, tier, useToken);
+      this.commit(state, false);
+      return reward;
+    } catch (err) {
+      this.report(err);
+      return null;
+    }
   }
 
   executeTransfer(offer: TradeOffer): string | null {

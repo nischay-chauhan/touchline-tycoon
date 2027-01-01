@@ -98,6 +98,22 @@ export interface PlayerState extends ClubPreset {
   jailTurns: number;
   bankrupt: boolean;
   heldCards: string[];
+  packTokens: number;
+}
+
+export type PackTier = 'bronze' | 'silver' | 'gold';
+
+export interface PackReward {
+  tier: PackTier;
+  usedFreeToken: boolean;
+  cost: number;
+  rarity: 'bronze' | 'silver' | 'gold' | 'icon';
+  kind: 'star' | 'cash' | 'var-card' | 'upgrade';
+  title: string;
+  subtitle: string;
+  cashDelta: number;
+  footballer?: FootballerDef;
+  upgradedSpaceName?: string;
 }
 
 export interface PropertyState {

@@ -21,6 +21,7 @@ import {
   jailPay,
   jailUseCard,
   mortgageProperty,
+  openClubPack,
   playerOf,
   releaseFootballer,
   resolveLanding,
@@ -142,6 +143,13 @@ async function stepAwaitingRoll(ctx: AutoStepContext): Promise<boolean> {
   if (tradeOutcome === 'pending-human') return false;
   if (tradeOutcome === 'executed') return true;
   if (!ctx.isActive() || ctx.getState().phase !== 'awaiting-roll') return false;
+
+  if (current.packTokens > 0 && ctx.getState().matchweek >= 2) {
+    await ctx.sleep(420);
+    if (!ctx.isActive() || ctx.getState().phase !== 'awaiting-roll') return false;
+    ctx.setState(openClubPack(ctx.getState(), 'bronze', true).state);
+    return true;
+  }
 
   const unmortgageId = aiUnmortgageAction(ctx.getState(), current.id);
   if (unmortgageId !== null) {
