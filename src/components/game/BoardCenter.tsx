@@ -4,19 +4,34 @@ import {
   Gavel,
   KeyRound,
   LoaderCircle,
+  PackageOpen,
   ShieldCheck,
   Sparkles,
   Trophy,
 } from 'lucide-react';
-import { JAIL_FINE, SPACES_BY_ID, formatMoney, type GameState } from '../../game';
+import {
+  GROUPS,
+  JAIL_FINE,
+  SPACES_BY_ID,
+  coachForTurn,
+  computeRent,
+  formatMoney,
+  isPropertySpace,
+  type GameState,
+} from '../../game';
 import type { GameSpeed } from '../../game/controller';
 import { ClubCrest } from '../ClubCrest';
+import { CoachHint } from './CoachHint';
 import { DiceTray } from './DiceTray';
 
 interface BoardCenterProps {
   state: GameState;
   busy: boolean;
   speed: GameSpeed;
+  coachOn: boolean;
+  canManage: boolean;
+  hoveredSpaceId: number | null;
+  onOpenPacks: () => void;
   onRoll: () => void;
   onJailPay: () => void;
   onJailCard: () => void;
@@ -80,6 +95,10 @@ export function BoardCenter({
   state,
   busy,
   speed,
+  coachOn,
+  canManage,
+  hoveredSpaceId,
+  onOpenPacks,
   onRoll,
   onJailPay,
   onJailCard,
@@ -89,6 +108,37 @@ export function BoardCenter({
   const phase = state.phase;
   const canRoll = human && !busy && (phase === 'awaiting-roll' || phase === 'awaiting-jail');
   const thinkingLabel = thinkingMessage(state, human);
+
+  let inspectSummary: { title: string; detail: string; accent?: string } | null = null;
+  if (hoveredSpaceId !== null) {
+    const hovered = SPACES_BY_ID[hoveredSpaceId];
+    if (hovered) {
+      const group = hovered.group ? GROUPS[hovered.group] : null;
+      if (isPropertySpace(hovered)) {
+        const prop = state.properties[hovered.id];
+        const owner = prop?.ownerId !== null && prop?.ownerId !== undefined ? state.players[prop.ownerId] : null;
+        if (owner) {
+          const rent = prop?.mortgaged ? 'Bank loan (£0 rent)' : `Rent ${formatMoney(computeRent(state, hovered.id))}`;
+          inspectSummary = {
+            title: hovered.name,
+            detail: `${owner.club} · ${rent}`,
+            accent: owner.color,
+          };
+        } else {
+          inspectSummary = {
+            title: hovered.name,
+            detail: `${group?.name ?? 'Asset'} · Free agent ${formatMoney(hovered.price ?? 0)}`,
+            accent: group?.color,
+          };
+        }
+      } else {
+        inspectSummary = {
+          title: hovered.name,
+          detail: hovered.flavor,
+        };
+      }
+    }
+  }
 
   const seasonLabel =
     state.seasonWeeks > 0
@@ -157,25 +207,49 @@ export function BoardCenter({
 
         <DiceTray roll={state.lastRoll} activeColor={current?.color ?? '#f1c257'} />
 
+        {inspectSummary ? (
+          <div
+            className="pitch__inspect"
+            style={inspectSummary.accent ? ({ '--inspect-color': inspectSummary.accent } as React.CSSProperties) : undefined}
+          >
+            <strong>{inspectSummary.title}</strong>
+            <span>{inspectSummary.detail}</span>
+          </div>
+        ) : (
+          <CoachHint advice={coachForTurn(state)} enabled={coachOn && human} compact />
+        )}
+
         <div className="pitch__actions">
           {phase === 'game-over' ? (
             <span className="pitch__banner pitch__banner--gold">
               <Trophy aria-hidden="true" /> Full-time — check the final table
             </span>
           ) : human && phase === 'awaiting-roll' ? (
-            <button
-              type="button"
-              className="btn btn--primary btn--lg pitch__roll"
-              onClick={onRoll}
-              disabled={!canRoll}
-            >
-              {busy ? (
-                <LoaderCircle className="spin" aria-hidden="true" />
-              ) : (
-                <Dices aria-hidden="true" />
+            <div className="pitch__roll-group">
+              <button
+                type="button"
+                className="btn btn--primary btn--lg pitch__roll"
+                onClick={onRoll}
+                disabled={!canRoll}
+              >
+                {busy ? (
+                  <LoaderCircle className="spin" aria-hidden="true" />
+                ) : (
+                  <Dices aria-hidden="true" />
+                )}
+                {state.extraRollPending ? 'Roll again' : 'Roll the dice'}
+              </button>
+              {canManage && current && current.packTokens > 0 && (
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--sm pitch__pack-btn"
+                  onClick={onOpenPacks}
+                >
+                  <PackageOpen aria-hidden="true" />
+                  Free pack ({current.packTokens})
+                </button>
               )}
-              {state.extraRollPending ? 'Roll again' : 'Roll the dice'}
-            </button>
+            </div>
           ) : human && phase === 'awaiting-jail' ? (
             <div className="pitch__jail-actions">
               <button

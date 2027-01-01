@@ -3,22 +3,25 @@ import { Check, Gavel, LoaderCircle, Minus, Plus, X } from 'lucide-react';
 import {
   AUCTION_INCREMENT,
   SPACES_BY_ID,
+  coachForAuction,
   formatMoney,
   minAuctionBid,
   type GameState,
 } from '../../game';
 import { ClubCrest } from '../ClubCrest';
 import { Modal } from '../Modal';
+import { CoachHint } from './CoachHint';
 import { SpaceBanner } from './PropertyBits';
 
 interface AuctionModalProps {
   state: GameState;
   busy: boolean;
+  coachOn: boolean;
   onBid: (amount: number) => void;
   onPass: () => void;
 }
 
-export function AuctionModal({ state, busy, onBid, onPass }: AuctionModalProps) {
+export function AuctionModal({ state, busy, coachOn, onBid, onPass }: AuctionModalProps) {
   const auction = state.auction;
   const auctionId = auction?.propertyId ?? null;
   const auctionTurn = auction?.turnId ?? null;
@@ -74,6 +77,8 @@ export function AuctionModal({ state, busy, onBid, onPass }: AuctionModalProps) 
 
       <div className="modal__body auction-body">
         <SpaceBanner space={space} compact />
+
+        {humanTurn && <CoachHint advice={coachForAuction(state)} enabled={coachOn} compact />}
 
         <div className="auction-stage">
           <div className="auction-stage__price">

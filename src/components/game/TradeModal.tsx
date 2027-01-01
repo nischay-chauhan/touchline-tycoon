@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeftRight, Store } from 'lucide-react';
+import { ArrowLeftRight, PackageOpen, Store } from 'lucide-react';
 import {
   MAX_SQUAD_SIZE,
   aiEvaluateTrade,
@@ -17,11 +17,14 @@ import { Modal } from '../Modal';
 import { ClubTransfersView } from './market/ClubTransfersView';
 import { PlayerMarketView } from './market/PlayerMarketView';
 import { TransferDoneModal, TransferHandoffModal } from './market/TransferDialogs';
+import { PackOpeningView } from './packs/PackOpeningView';
 
 interface TradeModalProps {
   state: GameState;
   controller: GameController;
-  initialTab?: 'market' | 'transfers';
+  initialTab?: 'market' | 'packs' | 'transfers';
+  coachOn: boolean;
+  soundOn: boolean;
   onClose: () => void;
 }
 
@@ -29,6 +32,8 @@ export function TradeModal({
   state,
   controller,
   initialTab = 'transfers',
+  coachOn,
+  soundOn,
   onClose,
 }: TradeModalProps) {
   const me = state.players[state.currentPlayer];
@@ -37,7 +42,7 @@ export function TradeModal({
     [state.players, me?.id],
   );
 
-  const [activeTab, setActiveTab] = useState<'market' | 'transfers'>(initialTab);
+  const [activeTab, setActiveTab] = useState<'market' | 'packs' | 'transfers'>(initialTab);
   const [ownerFilter, setOwnerFilter] = useState<'all' | 'free' | 'mine' | 'rivals'>('all');
   const [roleFilter, setRoleFilter] = useState<'ALL' | FootballerRole>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
@@ -172,6 +177,11 @@ export function TradeModal({
                   <Store aria-hidden="true" className="inline-icon" /> Transfer market · {freeCount}{' '}
                   free agents
                 </>
+              ) : activeTab === 'packs' ? (
+                <>
+                  <PackageOpen aria-hidden="true" className="inline-icon" /> Matchday packs ·{' '}
+                  {me.packTokens} free {me.packTokens === 1 ? 'token' : 'tokens'}
+                </>
               ) : (
                 <>
                   <ArrowLeftRight aria-hidden="true" className="inline-icon" /> Transfer window
@@ -179,7 +189,11 @@ export function TradeModal({
               )}
             </div>
             <h2 id="trade-title" className="modal__title">
-              {activeTab === 'market' ? 'Sign star players' : 'Propose a transfer'}
+              {activeTab === 'market'
+                ? 'Sign star players'
+                : activeTab === 'packs'
+                  ? 'Matchday pack room'
+                  : 'Propose a transfer'}
             </h2>
           </div>
 
@@ -196,6 +210,16 @@ export function TradeModal({
             <button
               type="button"
               role="tab"
+              aria-selected={activeTab === 'packs'}
+              className={`market-tab${activeTab === 'packs' ? ' is-active' : ''}`}
+              onClick={() => setActiveTab('packs')}
+            >
+              <PackageOpen aria-hidden="true" /> Packs
+              {me.packTokens > 0 && <span className="market-tab__badge">{me.packTokens}</span>}
+            </button>
+            <button
+              type="button"
+              role="tab"
               aria-selected={activeTab === 'transfers'}
               className={`market-tab${activeTab === 'transfers' ? ' is-active' : ''}`}
               onClick={() => setActiveTab('transfers')}
@@ -208,7 +232,9 @@ export function TradeModal({
         <p className="modal__subtitle">
           {activeTab === 'market'
             ? `${me.club} have ${formatMoney(me.cash)} available and ${myStars.length}/${MAX_SQUAD_SIZE} stars. Sign free agents for matchday bonuses, or bid for a rival's star.`
-            : 'Swap cash, stadiums and star players with a rival manager. Upgraded stadiums must have upgrades sold first.'}
+            : activeTab === 'packs'
+              ? 'Open Starter, European Silver, or World Icon Walkout packs for instant cash boosts, VAR passes, stadium expansions, or star signings.'
+              : 'Swap cash, stadiums and star players with a rival manager. Upgraded stadiums must have upgrades sold first.'}
         </p>
       </div>
 
@@ -236,6 +262,14 @@ export function TradeModal({
           }}
           onClose={onClose}
         />
+      ) : activeTab === 'packs' ? (
+        <PackOpeningView
+          state={state}
+          me={me}
+          controller={controller}
+          soundOn={soundOn}
+          onClose={onClose}
+        />
       ) : (
         <ClubTransfersView
           state={state}
@@ -255,6 +289,7 @@ export function TradeModal({
           offer={offer}
           blockReason={blockReason}
           response={response}
+          coachOn={coachOn}
           onChoosePartner={choosePartner}
           onGiveCash={(next) => {
             setGiveCash(next);

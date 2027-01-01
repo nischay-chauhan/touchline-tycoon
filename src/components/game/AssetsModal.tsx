@@ -1,4 +1,5 @@
-import { ChevronRight, Landmark, Lock, Star, Wallet } from 'lucide-react';
+import { useState } from 'react';
+import { Briefcase, ChevronRight, Grid3x3, Landmark, Lock, Star, Wallet } from 'lucide-react';
 import {
   GROUPS,
   LEVEL_NAMES,
@@ -17,6 +18,7 @@ import type { GameController } from '../../game/controller';
 import { ClubCrest } from '../ClubCrest';
 import { Modal } from '../Modal';
 import { ConfirmButton } from './ConfirmButton';
+import { LeaguesMatrix } from './LeaguesMatrix';
 
 interface AssetsModalProps {
   state: GameState;
@@ -26,6 +28,7 @@ interface AssetsModalProps {
 }
 
 export function AssetsModal({ state, controller, onOpenProperty, onClose }: AssetsModalProps) {
+  const [tab, setTab] = useState<'portfolio' | 'leagues'>('portfolio');
   const current = state.players[state.currentPlayer];
   if (!current) return null;
 
@@ -39,20 +42,52 @@ export function AssetsModal({ state, controller, onOpenProperty, onClose }: Asse
   return (
     <Modal width={620} labelledBy="assets-title" onClose={onClose} className="modal--scroll">
       <div className="modal__header">
-        <div className="eyebrow">Club management</div>
-        <h2 id="assets-title" className="modal__title">
-          {current.club} assets
-        </h2>
+        <div className="market-head-row">
+          <div>
+            <div className="eyebrow">Club management</div>
+            <h2 id="assets-title" className="modal__title">
+              {current.club} assets
+            </h2>
+          </div>
+          <div className="market-tabs" role="tablist" aria-label="Asset views">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'portfolio'}
+              className={`market-tab${tab === 'portfolio' ? ' is-active' : ''}`}
+              onClick={() => setTab('portfolio')}
+            >
+              <Briefcase aria-hidden="true" /> Portfolio
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={tab === 'leagues'}
+              className={`market-tab${tab === 'leagues' ? ' is-active' : ''}`}
+              onClick={() => setTab('leagues')}
+            >
+              <Grid3x3 aria-hidden="true" /> Leagues
+            </button>
+          </div>
+        </div>
         <div className="buy-club">
           <ClubCrest badge={current.badge} color={current.color} colorDark={current.colorDark} size="sm" />
           <div className="buy-club__text">
             <strong>{current.name}</strong>
-            <span>Select an asset to upgrade, refinance or sell.</span>
+            <span>
+              {tab === 'portfolio'
+                ? 'Select an asset to upgrade, refinance or sell.'
+                : 'See every league set at a glance — spot monopolies and missing rivals.'}
+            </span>
           </div>
         </div>
       </div>
 
       <div className="modal__body assets-body">
+        {tab === 'leagues' ? (
+          <LeaguesMatrix state={state} viewerId={current.id} onOpenProperty={onOpenProperty} />
+        ) : (
+          <>
         <div className="deal-grid deal-grid--three">
           <div className="deal-tile">
             <span>
@@ -162,6 +197,8 @@ export function AssetsModal({ state, controller, onOpenProperty, onClose }: Asse
               ))}
             </ul>
           </div>
+        )}
+          </>
         )}
       </div>
 

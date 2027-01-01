@@ -15,6 +15,7 @@ import { IncomingOfferModal } from './components/game/IncomingOfferModal';
 import { PropertyModal } from './components/game/PropertyModal';
 import { RaiseFundsModal } from './components/game/RaiseFundsModal';
 import { RulesModal } from './components/game/RulesModal';
+import { SpotlightTour } from './components/game/SpotlightTour';
 import { TradeModal } from './components/game/TradeModal';
 import { GameController } from './game/controller';
 import type { GameConfig } from './game';
@@ -36,7 +37,7 @@ function GameInstance({ config, onExit, onRematch }: GameInstanceProps) {
 
   const [propertyId, setPropertyId] = useState<number | null>(null);
   const [showAssets, setShowAssets] = useState(false);
-  const [tradeTab, setTradeTab] = useState<'market' | 'transfers' | null>(null);
+  const [tradeTab, setTradeTab] = useState<'market' | 'packs' | 'transfers' | null>(null);
   const [showRules, setShowRules] = useState(false);
   const [showAbandon, setShowAbandon] = useState(false);
   const showTrade = tradeTab !== null;
@@ -45,6 +46,20 @@ function GameInstance({ config, onExit, onRematch }: GameInstanceProps) {
       return window.localStorage.getItem('tt-sound') !== 'off';
     } catch {
       return true;
+    }
+  });
+  const [coachOn, setCoachOn] = useState(() => {
+    try {
+      return window.localStorage.getItem('tt-coach') !== 'off';
+    } catch {
+      return true;
+    }
+  });
+  const [tourStep, setTourStep] = useState<number | null>(() => {
+    try {
+      return window.localStorage.getItem('tt-tour-done') === '1' ? null : 0;
+    } catch {
+      return 0;
     }
   });
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -146,6 +161,9 @@ function GameInstance({ config, onExit, onRematch }: GameInstanceProps) {
       } else if (key === 'm') {
         event.preventDefault();
         setTradeTab('market');
+      } else if (key === 'p') {
+        event.preventDefault();
+        setTradeTab('packs');
       } else if (key === 't') {
         event.preventDefault();
         setTradeTab('transfers');
@@ -168,19 +186,54 @@ function GameInstance({ config, onExit, onRematch }: GameInstanceProps) {
     });
   };
 
+  const toggleCoach = () => {
+    setCoachOn((value) => {
+      const next = !value;
+      try {
+        window.localStorage.setItem('tt-coach', next ? 'on' : 'off');
+      } catch {
+        void 0;
+      }
+      if (next) playSfx('click');
+      return next;
+    });
+  };
+
+  const dismissTour = () => {
+    setTourStep(null);
+    try {
+      window.localStorage.setItem('tt-tour-done', '1');
+    } catch {
+      void 0;
+    }
+  };
+
+  const showTour =
+    tourStep !== null &&
+    state.turnNumber <= 4 &&
+    canManage &&
+    !anyOverlayOpen &&
+    !showBuy &&
+    !showAuction &&
+    !showCard &&
+    !showRaise;
+
   return (
     <div className="game">
       <GameHeader
         state={state}
         speed={speed}
         soundOn={soundOn}
+        coachOn={coachOn}
         canManage={canManage && !anyOverlayOpen}
         onOpenAssets={() => setShowAssets(true)}
         onOpenMarket={() => setTradeTab('market')}
+        onOpenPacks={() => setTradeTab('packs')}
         onOpenTrade={() => setTradeTab('transfers')}
         onOpenRules={() => setShowRules(true)}
         onToggleSpeed={() => controller.setSpeed(speed === 'fast' ? 'normal' : 'fast')}
         onToggleSound={toggleSound}
+        onToggleCoach={toggleCoach}
         onAbandon={() => setShowAbandon(true)}
       />
 
@@ -190,12 +243,24 @@ function GameInstance({ config, onExit, onRematch }: GameInstanceProps) {
           state={state}
           busy={busy}
           speed={speed}
+          coachOn={coachOn}
+          canManage={canManage && !anyOverlayOpen}
           onSpaceClick={setPropertyId}
+          onOpenPacks={() => setTradeTab('packs')}
           onRoll={() => controller.roll()}
           onJailPay={() => controller.jailFine()}
           onJailCard={() => controller.jailCard()}
         />
-        <FeedPanel state={state} />
+        <div className="game__right">
+          {showTour && (
+            <SpotlightTour
+              step={tourStep}
+              onNext={() => setTourStep((step) => (step !== null ? step + 1 : null))}
+              onDismiss={dismissTour}
+            />
+          )}
+          <FeedPanel state={state} />
+        </div>
       </main>
 
       {showAssets && (
@@ -213,6 +278,8 @@ function GameInstance({ config, onExit, onRematch }: GameInstanceProps) {
           state={state}
           controller={controller}
           initialTab={tradeTab}
+          coachOn={coachOn}
+          soundOn={soundOn}
           onClose={() => setTradeTab(null)}
         />
       )}
@@ -233,6 +300,7 @@ function GameInstance({ config, onExit, onRematch }: GameInstanceProps) {
         <IncomingOfferModal
           state={state}
           offer={pendingAiOffer}
+          coachOn={coachOn}
           onAccept={() => controller.respondToAiOffer(true)}
           onDecline={() => controller.respondToAiOffer(false)}
         />
@@ -251,6 +319,7 @@ function GameInstance({ config, onExit, onRematch }: GameInstanceProps) {
       {showBuy && (
         <BuyModal
           state={state}
+          coachOn={coachOn}
           onBuy={() => controller.buy()}
           onAuction={() => controller.decline()}
         />
@@ -260,6 +329,7 @@ function GameInstance({ config, onExit, onRematch }: GameInstanceProps) {
         <AuctionModal
           state={state}
           busy={busy}
+          coachOn={coachOn}
           onBid={(amount) => controller.bid(amount)}
           onPass={() => controller.passAuction()}
         />

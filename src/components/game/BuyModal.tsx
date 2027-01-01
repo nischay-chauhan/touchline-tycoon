@@ -4,20 +4,23 @@ import {
   GROUP_SPACE_IDS,
   MEDIA_RENT,
   SPACES_BY_ID,
+  coachForBuy,
   formatMoney,
   type GameState,
 } from '../../game';
 import { ClubCrest } from '../ClubCrest';
 import { Modal } from '../Modal';
+import { CoachHint } from './CoachHint';
 import { RentTable, SpaceBanner } from './PropertyBits';
 
 interface BuyModalProps {
   state: GameState;
+  coachOn: boolean;
   onBuy: () => void;
   onAuction: () => void;
 }
 
-export function BuyModal({ state, onBuy, onAuction }: BuyModalProps) {
+export function BuyModal({ state, coachOn, onBuy, onAuction }: BuyModalProps) {
   const id = state.pendingBuyId;
   if (id === null) return null;
   const space = SPACES_BY_ID[id];
@@ -64,6 +67,8 @@ export function BuyModal({ state, onBuy, onAuction }: BuyModalProps) {
 
       <div className="modal__body buy-body">
         <SpaceBanner space={space} />
+
+        <CoachHint advice={coachForBuy(state)} enabled={coachOn} />
 
         <p className="buy-flavor">“{space.flavor}”</p>
 

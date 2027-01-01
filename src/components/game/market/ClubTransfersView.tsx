@@ -1,5 +1,6 @@
 import { Bot, CircleAlert, Handshake, User } from 'lucide-react';
 import {
+  coachForTrade,
   describeTrade,
   formatMoney,
   type FootballerDef,
@@ -9,6 +10,7 @@ import {
   type TradeOffer,
 } from '../../../game';
 import { ClubCrest } from '../../ClubCrest';
+import { CoachHint } from '../CoachHint';
 import {
   AssetPickList,
   CashPicker,
@@ -34,6 +36,7 @@ interface ClubTransfersViewProps {
   offer: TradeOffer;
   blockReason: string | null;
   response: TradeEvaluation | null;
+  coachOn: boolean;
   onChoosePartner: (id: number) => void;
   onGiveCash: (next: number) => void;
   onRequestCash: (next: number) => void;
@@ -63,6 +66,7 @@ export function ClubTransfersView({
   offer,
   blockReason,
   response,
+  coachOn,
   onChoosePartner,
   onGiveCash,
   onRequestCash,
@@ -187,6 +191,12 @@ export function ClubTransfersView({
             />
           </section>
         </div>
+
+        <CoachHint
+          advice={blockReason === null ? coachForTrade(state, offer, me.id) : null}
+          enabled={coachOn}
+          compact
+        />
 
         <div className="trade-preview">
           <div className="trade-preview__offer">

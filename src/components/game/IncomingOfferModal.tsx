@@ -1,11 +1,19 @@
 import { ArrowLeftRight, Check, X } from 'lucide-react';
-import { SPACES_BY_ID, formatMoney, type GameState, type TradeOffer } from '../../game';
+import {
+  SPACES_BY_ID,
+  coachForTrade,
+  formatMoney,
+  type GameState,
+  type TradeOffer,
+} from '../../game';
 import { ClubCrest } from '../ClubCrest';
 import { Modal } from '../Modal';
+import { CoachHint } from './CoachHint';
 
 interface IncomingOfferModalProps {
   state: GameState;
   offer: TradeOffer;
+  coachOn: boolean;
   onAccept: () => void;
   onDecline: () => void;
 }
@@ -13,6 +21,7 @@ interface IncomingOfferModalProps {
 export function IncomingOfferModal({
   state,
   offer,
+  coachOn,
   onAccept,
   onDecline,
 }: IncomingOfferModalProps) {
@@ -78,6 +87,10 @@ export function IncomingOfferModal({
             </div>
           ))}
         </div>
+      </div>
+
+      <div className="offer-coach-wrap">
+        <CoachHint advice={coachForTrade(state, offer, offer.toId)} enabled={coachOn} compact />
       </div>
 
       <div className="modal__footer">

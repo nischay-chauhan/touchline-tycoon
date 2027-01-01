@@ -15,6 +15,8 @@ import { getSpacePlacement } from './spaceLayout';
 interface BoardSpaceProps {
   space: SpaceDef;
   state: GameState;
+  synergy?: boolean;
+  onHover?: (id: number | null) => void;
   onSpaceClick: (id: number) => void;
 }
 
@@ -22,7 +24,13 @@ function playersOnSpace(state: GameState, spaceId: number): PlayerState[] {
   return state.players.filter((player) => !player.bankrupt && player.position === spaceId);
 }
 
-export function BoardSpace({ space, state, onSpaceClick }: BoardSpaceProps) {
+export function BoardSpace({
+  space,
+  state,
+  synergy = false,
+  onHover,
+  onSpaceClick,
+}: BoardSpaceProps) {
   const placement = getSpacePlacement(space.id);
   const isProperty = isPropertySpace(space);
   const prop = state.properties[space.id];
@@ -44,6 +52,7 @@ export function BoardSpace({ space, state, onSpaceClick }: BoardSpaceProps) {
     isSpecial ? 'space--special' : '',
     owner ? 'space--owned' : '',
     prop?.mortgaged ? 'space--mortgaged' : '',
+    synergy ? 'space--synergy' : '',
     state.landedSpaceId === space.id || state.pendingBuyId === space.id ? 'space--landed' : '',
   ]
     .filter(Boolean)
@@ -64,6 +73,8 @@ export function BoardSpace({ space, state, onSpaceClick }: BoardSpaceProps) {
       type="button"
       className={classes}
       style={style}
+      onMouseEnter={() => onHover?.(space.id)}
+      onMouseLeave={() => onHover?.(null)}
       onClick={() => onSpaceClick(space.id)}
       aria-label={`${space.name}${priceText}${ownerText}${mortgagedText}`}
     >
