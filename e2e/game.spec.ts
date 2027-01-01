@@ -342,4 +342,37 @@ test.describe('Touchline Tycoon', () => {
 
     expect(errors).toEqual([]);
   });
+
+  test('packs, coach tips, turn tour, and league tracker work end-to-end', async ({ page }) => {
+    const errors = trackErrors(page);
+    await startMatch(page, { mode: 'solo' });
+
+    const tour = page.getByLabel('First match walkthrough');
+    await expect(tour).toBeVisible();
+    await tour.getByRole('button', { name: /Next tip/i }).click();
+    await expect(tour).toContainText('Tip 2/4');
+    await tour.getByRole('button', { name: /Skip tour/i }).click();
+    await expect(tour).toHaveCount(0);
+
+    const coachToggle = page.getByRole('button', { name: /Coach tips/i });
+    await expect(coachToggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.coach-hint')).toBeVisible();
+    await coachToggle.click();
+    await expect(coachToggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('.coach-hint')).toHaveCount(0);
+
+    await page.getByRole('button', { name: /^My assets$/ }).click();
+    await page.getByRole('tab', { name: /^Leagues$/ }).click();
+    await expect(page.locator('.league-card')).toHaveCount(8);
+    await page.getByRole('button', { name: /^Done$/ }).click();
+
+    await page.getByRole('button', { name: /Matchday packs/i }).click();
+    await expect(page.getByRole('heading', { name: 'Matchday pack room' })).toBeVisible();
+    await page.getByRole('button', { name: /Open free pack/i }).click();
+    await expect(page.locator('.pack-reveal')).toBeVisible({ timeout: 5000 });
+    await page.getByRole('button', { name: /^Done$/ }).click();
+    await expect(page.locator('.modal-backdrop')).toHaveCount(0);
+
+    expect(errors).toEqual([]);
+  });
 });
