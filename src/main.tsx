@@ -18,8 +18,10 @@ import './styles/modals-shared.css';
 import './styles/modals-actions.css';
 import './styles/modals-assets.css';
 import './styles/modals-market.css';
+import './styles/modals-packs.css';
 import './styles/modals-trade.css';
 import './styles/modals-rules.css';
+import './styles/coach-tour.css';
 import App from './App';
 
 const container = document.getElementById('root');

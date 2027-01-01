@@ -265,6 +265,48 @@
   animation: spin 0.9s linear infinite;
 }
 
+.pitch__roll-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.pitch__pack-btn {
+  min-height: 29px;
+  padding: 0 12px;
+  border-color: rgba(241, 194, 87, 0.42);
+  background: rgba(241, 194, 87, 0.14);
+  color: var(--gold-bright);
+  font-size: 11px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.pitch__inspect {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: min(100%, 420px);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--inspect-color, #f1c257) 55%, transparent);
+  background: rgba(4, 18, 12, 0.84);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+}
+
+.pitch__inspect strong {
+  color: var(--gold-bright);
+  font-weight: 800;
+}
+
+.pitch__inspect span {
+  color: var(--ink-muted);
+}
+
 .pitch__footer {
   display: flex;
   align-items: center;

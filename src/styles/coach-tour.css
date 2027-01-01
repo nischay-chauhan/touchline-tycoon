@@ -1,0 +1,166 @@
+.coach-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 13px;
+  border-radius: 13px;
+  border: 1px solid rgba(241, 194, 87, 0.28);
+  background: rgba(241, 194, 87, 0.08);
+  color: var(--ink-muted);
+}
+
+.coach-hint--compact {
+  padding: 8px 11px;
+  gap: 8px;
+}
+
+.coach-hint--good {
+  border-color: rgba(69, 216, 148, 0.34);
+  background: rgba(30, 171, 109, 0.1);
+}
+
+.coach-hint--warn {
+  border-color: rgba(255, 118, 128, 0.38);
+  background: rgba(255, 89, 104, 0.11);
+}
+
+.coach-hint__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--gold-bright);
+}
+
+.coach-hint--good .coach-hint__icon {
+  color: #6ce5b2;
+}
+
+.coach-hint--warn .coach-hint__icon {
+  color: #ff8a94;
+}
+
+.coach-hint__icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.coach-hint__body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.coach-hint__head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.coach-hint__tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.26);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.coach-hint__head strong {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.coach-hint__body p {
+  font-size: 11px;
+  line-height: 1.42;
+  color: var(--ink-muted);
+}
+
+.offer-coach-wrap {
+  padding: 12px 24px 0;
+}
+
+.tour-banner {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  border: 1px solid rgba(241, 194, 87, 0.44);
+  background: linear-gradient(155deg, rgba(241, 194, 87, 0.14), rgba(11, 28, 20, 0.96));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.tour-banner__left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tour-banner__badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(241, 194, 87, 0.16);
+  color: var(--gold-bright);
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.tour-banner__badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.tour-banner__text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.tour-banner__text strong {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.tour-banner__text span {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.tour-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+
+@media (max-width: 720px) {
+  .tour-banner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tour-banner__actions {
+    justify-content: flex-end;
+  }
+}

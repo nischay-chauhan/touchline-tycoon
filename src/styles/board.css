@@ -106,6 +106,14 @@
   filter: saturate(0.35) brightness(0.96);
 }
 
+.space--synergy {
+  z-index: 4;
+  box-shadow:
+    0 0 0 2px rgba(241, 194, 87, 0.85),
+    0 0 18px rgba(241, 194, 87, 0.35);
+  transform: scale(1.035);
+}
+
 .space--mortgaged .space__band {
   background-image: repeating-linear-gradient(
     -45deg,

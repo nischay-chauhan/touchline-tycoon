@@ -120,6 +120,7 @@
     grid-template-columns: minmax(200px, 232px) minmax(0, 1fr);
   }
 
+  .game__right,
   .feed {
     display: none;
   }
@@ -209,9 +210,14 @@
     width: 100%;
   }
 
-  .feed {
+  .game__right {
     display: flex;
     order: 3;
+    width: 100%;
+  }
+
+  .feed {
+    display: flex;
     width: 100%;
     max-height: 320px;
   }

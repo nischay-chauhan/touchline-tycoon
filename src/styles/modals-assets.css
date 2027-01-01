@@ -392,3 +392,115 @@
   font-size: 11.5px;
   color: var(--ink-muted);
 }
+
+.league-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.league-card {
+  padding: 10px 11px;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--league-color);
+  background: rgba(255, 255, 255, 0.028);
+}
+
+.league-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.league-card__title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+}
+
+.league-card__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--league-color);
+}
+
+.league-card__badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.league-card__badge.is-full {
+  background: rgba(30, 171, 109, 0.2);
+  color: #7eeab7;
+}
+
+.league-card__badge.is-close {
+  background: rgba(241, 194, 87, 0.2);
+  color: var(--gold-bright);
+}
+
+.league-card__slots {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.league-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.2);
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.league-slot:hover {
+  border-color: var(--line-strong);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.league-slot.is-mine {
+  border-color: rgba(69, 216, 148, 0.35);
+}
+
+.league-slot__name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.league-slot__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.league-slot__pip {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--slot-owner, #aaa);
+}
+
+@media (max-width: 560px) {
+  .league-matrix {
+    grid-template-columns: 1fr;
+  }
+}
